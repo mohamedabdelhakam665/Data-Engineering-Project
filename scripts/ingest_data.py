@@ -8,8 +8,7 @@ from ingestion_log import log_ingestion
 
 
 def extract_data():
-
-    csv_path = Path("data/chicago_crimes.csv")
+    csv_path = Path("/code/data/chicago_crimes.csv")
 
     if not csv_path.exists():
         raise FileNotFoundError(f"File not found: {csv_path}")
@@ -26,33 +25,29 @@ def extract_data():
 
 
 def load_data(df, pg_host, target_table):
-
     print("Starting data loading...")
 
     engine = create_engine(
         f"postgresql+psycopg://root:root@{pg_host}:5432/chicago_crimes"
     )
 
-    df.to_sql(
-        name=target_table,
-        con=engine,
-        if_exists="replace",
-        index=False,
-        chunksize=10000
-    )
-
-    print("Data loading completed successfully!")
-
-    engine.dispose()
+    try:
+        df.to_sql(
+            name=target_table,
+            con=engine,
+            if_exists="replace",
+            index=False,
+            chunksize=10000
+        )
+        print("Data loading completed successfully!")
+    finally:
+        engine.dispose()
 
 
 if __name__ == "__main__":
-
     parser = argparse.ArgumentParser()
-
     parser.add_argument("--pg-host", required=True)
     parser.add_argument("--target-table", required=True)
-
     args = parser.parse_args()
 
     started_at = datetime.now()
@@ -63,14 +58,15 @@ if __name__ == "__main__":
         df = extract_data()
         total_records = len(df)
 
-        load_data(
-            df,
-            pg_host=args.pg_host,
-            target_table=args.target_table
+        load_data(df, args.pg_host, args.target_table)
+
+        log_ingestion(
+            source, "SUCCESS", total_records, started_at, args.pg_host
         )
 
-        log_ingestion(source, "SUCCESS", total_records, started_at, args.pg_host)
-
     except Exception as e:
-        log_ingestion(source, "FAILED", total_records, started_at, args.pg_host, str(e))
+        log_ingestion(
+            source, "FAILED", total_records, started_at,
+            args.pg_host, str(e)
+        )
         raise

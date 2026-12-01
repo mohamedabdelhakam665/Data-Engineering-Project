@@ -1,0 +1,91 @@
+
+id: main_pipeline
+namespace: chicago_crimes
+description: Ingestion -> Cleaning -> PostgreSQL Loading -> SQL Quality Checks
+
+concurrency:
+  limit: 1
+  behavior: QUEUE
+
+inputs:
+  - id: simulate_failure
+    type: BOOL
+    defaults: false
+    displayName: Inject bad data to demo a failed task
+
+variables:
+  image: chicago_crimes_ingest:v001
+  network: dataengineeringproject_default
+
+tasks:
+  - id: ingestion
+    type: io.kestra.plugin.docker.Run
+    containerImage: "{{ vars.image }}"
+    pullPolicy: NEVER
+    networkMode: "{{ vars.network }}"
+    entryPoint:
+      - python
+      - /code/scripts/ingest_data.py
+    commands:
+      - --pg-host=pgdatabase
+      - --target-table=chicago_crimes
+
+  
+  - id: cleaning
+    type: io.kestra.plugin.docker.Run
+    containerImage: "{{ vars.image }}"
+    pullPolicy: NEVER
+    networkMode: "{{ vars.network }}"
+    namespaceFiles:
+      enabled: false
+    env:
+      PG_HOST: pgdatabase
+    entryPoint:
+      - python
+    commands:
+      - /code/scripts/run_pipeline.py
+      - --step=clean
+
+  - id: loading
+    type: io.kestra.plugin.docker.Run
+    containerImage: "{{ vars.image }}"
+    pullPolicy: NEVER
+    networkMode: "{{ vars.network }}"
+    env:
+      PG_HOST: pgdatabase
+    entryPoint:
+      - python
+      - /code/scripts/run_pipeline.py
+    commands:
+      - --step=load
+
+  - id: quality_checks
+    type: io.kestra.plugin.docker.Run
+    containerImage: "{{ vars.image }}"
+    pullPolicy: NEVER
+    networkMode: "{{ vars.network }}"
+    env:
+      PG_HOST: pgdatabase
+    entryPoint:
+      - python
+      - /code/scripts/run_pipeline.py
+    commands:
+      - --step=check
+
+  - id: bad_data_test
+    type: io.kestra.plugin.docker.Run
+    runIf: "{{ inputs.simulate_failure }}"
+    containerImage: "{{ vars.image }}"
+    pullPolicy: NEVER
+    networkMode: "{{ vars.network }}"
+    env:
+      PG_HOST: pgdatabase
+    entryPoint:
+      - python
+      - /code/scripts/test_bad_data.py
+
+triggers:
+  - id: schedule
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: "*/2 * * * *"
+    timezone: Africa/Cairo

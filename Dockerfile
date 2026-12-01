@@ -13,5 +13,6 @@ RUN uv sync --locked
 
 COPY scripts/ ./scripts/
 COPY data/ ./data/
+COPY sql/ ./sql/
 
-ENTRYPOINT ["python", "scripts/ingest_data.py"]
+ENTRYPOINT ["python", "/code/scripts/ingest_data.py"]

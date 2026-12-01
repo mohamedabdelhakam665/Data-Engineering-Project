@@ -50,3 +50,40 @@
 2026-11-22 16:45:39,394 | INFO | pipeline | PASS | clean_table_empty
 2026-11-22 16:45:39,397 | INFO | pipeline | PASS | clean_more_than_raw
 2026-11-22 16:45:39,398 | INFO | pipeline | PASS | clean_lost_over_20pct
+2026-11-25 12:48:45,964 | INFO | clean | Cleaning stats (before/after): {'raw_rows': 230425, 'dropped_missing_key': 0, 'dropped_future_dates': 0, 'dropped_duplicates': 1, 'ward_set_null': 398, 'clean_rows': 230424}
+2026-11-25 12:49:14,957 | INFO | pipeline | Loaded 230424 rows into clean schema
+2026-11-25 12:49:15,769 | INFO | pipeline | PASS | pk_duplicates
+2026-11-25 12:49:15,771 | INFO | pipeline | PASS | fk_orphan_iucr
+2026-11-25 12:49:15,771 | INFO | pipeline | PASS | fk_orphan_location
+2026-11-25 12:49:15,773 | INFO | pipeline | PASS | null_crime_date
+2026-11-25 12:49:15,774 | INFO | pipeline | PASS | null_latitude_over_5pct
+2026-11-25 12:49:15,775 | INFO | pipeline | PASS | ward_out_of_range
+2026-11-25 12:49:15,776 | INFO | pipeline | PASS | lat_lon_out_of_range
+2026-11-25 12:49:15,777 | INFO | pipeline | PASS | future_dates
+2026-11-25 12:49:15,778 | INFO | pipeline | PASS | clean_table_empty
+2026-11-25 12:49:15,779 | INFO | pipeline | PASS | clean_more_than_raw
+2026-11-25 12:49:15,780 | INFO | pipeline | PASS | clean_lost_over_20pct
+2026-11-25 12:49:15,781 | INFO | pipeline | All data quality checks passed
+2026-11-25 12:49:15,782 | INFO | pipeline | PIPELINE SUCCESS | raw=230425 clean=230424
+2026-11-25 12:49:45,929 | INFO | pipeline | PASS | pk_duplicates
+2026-11-25 12:49:45,930 | INFO | pipeline | PASS | fk_orphan_iucr
+2026-11-25 12:49:45,931 | INFO | pipeline | PASS | fk_orphan_location
+2026-11-25 12:49:45,932 | INFO | pipeline | PASS | null_crime_date
+2026-11-25 12:49:45,933 | INFO | pipeline | PASS | null_latitude_over_5pct
+2026-11-25 12:49:45,934 | ERROR | pipeline | FAIL | ward_out_of_range | bad_count=1
+2026-11-25 12:49:45,936 | ERROR | pipeline | FAIL | lat_lon_out_of_range | bad_count=1
+2026-11-25 12:49:45,937 | ERROR | pipeline | FAIL | future_dates | bad_count=1
+2026-11-25 12:49:45,938 | INFO | pipeline | PASS | clean_table_empty
+2026-11-25 12:49:45,939 | INFO | pipeline | PASS | clean_more_than_raw
+2026-11-25 12:49:45,940 | INFO | pipeline | PASS | clean_lost_over_20pct
+2026-11-25 12:51:13,524 | INFO | pipeline | PASS | pk_duplicates
+2026-11-25 12:51:13,525 | INFO | pipeline | PASS | fk_orphan_iucr
+2026-11-25 12:51:13,526 | INFO | pipeline | PASS | fk_orphan_location
+2026-11-25 12:51:13,527 | INFO | pipeline | PASS | null_crime_date
+2026-11-25 12:51:13,528 | INFO | pipeline | PASS | null_latitude_over_5pct
+2026-11-25 12:51:13,528 | ERROR | pipeline | FAIL | ward_out_of_range | bad_count=1
+2026-11-25 12:51:13,529 | ERROR | pipeline | FAIL | lat_lon_out_of_range | bad_count=1
+2026-11-25 12:51:13,530 | ERROR | pipeline | FAIL | future_dates | bad_count=1
+2026-11-25 12:51:13,531 | INFO | pipeline | PASS | clean_table_empty
+2026-11-25 12:51:13,531 | INFO | pipeline | PASS | clean_more_than_raw
+2026-11-25 12:51:13,532 | INFO | pipeline | PASS | clean_lost_over_20pct
